@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   1. PRIMITIVES: raw palette. Never used directly in components.
+   ========================================================================== */
+:root {
+  --blue-50: #edf4ff;
+  --blue-100: #e2eefe;
+  --blue-400: #6ba1ff;
+  --blue-500: #2b7bff;
+  --blue-600: #0561f0;
+  --blue-700: #0b4fd8;
+
+  --green-100: #e0fbea;
+  --green-500: #41c46a;
+  --green-600: #16a349;
+  --green-700: #12833c;
+
+  --yellow-100: #fff3d3;
+  --yellow-500: #ffd00d;
+  --yellow-700: #b86e00;
+
+  --red-100: #fde8eb;
+  --red-500: #ee666a;
+  --red-600: #d7263d;
+  --red-700: #c4161c;
+
+  --gray-0: #ffffff;
+  --gray-25: #f9fafe;
+  --gray-50: #f5f6fb;
+  --gray-100: #f1f2f7;
+  --gray-150: #e8e9ee;
+  --gray-200: #e3e5ea;
+  --gray-300: #d5d7dd;
+  --gray-500: #6b6f78;
+  --gray-600: #4d5159;
+  --gray-950: #0b0c0f;
+
+  --night-950: #0b0d12;
+  --night-900: #11141b;
+  --night-850: #161a23;
+  --night-800: #1d222d;
+  --night-700: #272d3a;
+  --night-600: #363d4d;
+  --night-400: #939bab;
+  --night-300: #b4bac6;
+  --night-50: #f1f3f7;
+}
+
+/* ==========================================================================
+   2. SEMANTIC TOKENS: the role of a color. Themes only swap this layer.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --background: var(--gray-0);
+  --foreground: var(--gray-950);
+  --card: var(--gray-0);
+  --card-foreground: var(--gray-950);
+  --popover: var(--gray-0);
+  --popover-foreground: var(--gray-950);
+  --table-header: var(--gray-50);
+
+  /* Brand and actions */
+  --primary: var(--blue-600);
+  --primary-foreground: var(--gray-0);
+  --primary-soft: var(--blue-50);
+  --link: var(--blue-700);
+  --secondary: var(--gray-100);
+  --secondary-foreground: var(--gray-950);
+  --accent: var(--gray-100);
+  --accent-foreground: var(--gray-950);
+  --muted: var(--gray-100);
+  --muted-foreground: var(--gray-600);
+  --placeholder: var(--gray-500);
+  --destructive: var(--red-600);
+
+  /* Lines */
+  --border: var(--gray-200);
+  --input: var(--gray-300);
+  --ring: var(--blue-500);
+
+  /* Statuses: soft background + readable text */
+  --success: var(--green-600);
+  --success-soft: var(--green-100);
+  --success-text: var(--green-700);
+  --warning-soft: var(--yellow-100);
+  --warning-text: var(--yellow-700);
+  --danger: var(--red-600);
+  --danger-soft: var(--red-100);
+  --danger-text: var(--red-700);
+  --info-soft: var(--blue-100);
+  --info-text: var(--blue-700);
+
+  /* Charts */
+  --chart-active: var(--green-500);
+  --chart-pending: var(--yellow-500);
+  --chart-cancelled: var(--red-500);
+  --chart-fraud: #4487fb;
+  --chart-area: var(--blue-600);
+  --chart-bar: var(--blue-500);
+  --chart-track: var(--gray-200);
+
+  /* Sidebar */
+  --sidebar: var(--gray-25);
+  --sidebar-active: var(--gray-150);
+  --sidebar-border: var(--gray-150);
+
+  --radius: 0.5rem;
+  --shadow-color: 220 30% 20%;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: var(--night-950);
+  --foreground: var(--night-50);
+  --card: var(--night-900);
+  --card-foreground: var(--night-50);
+  --popover: var(--night-850);
+  --popover-foreground: var(--night-50);
+  --table-header: var(--night-850);
+
+  --primary: #2470f5;
+  --primary-soft: #16294d;
+  --link: var(--blue-400);
+  --secondary: var(--night-800);
+  --secondary-foreground: var(--night-50);
+  --accent: var(--night-800);
+  --accent-foreground: var(--night-50);
+  --muted: var(--night-800);
+  --muted-foreground: var(--night-300);
+  --placeholder: var(--night-400);
+  --destructive: #e5484d;
+
+  --border: var(--night-700);
+  --input: var(--night-600);
+
+  --success: #3ecf73;
+  --success-soft: #11301f;
+  --success-text: #56d98a;
+  --warning-soft: #35290e;
+  --warning-text: #f5bd4a;
+  --danger: #ff6b72;
+  --danger-soft: #3a181d;
+  --danger-text: #ff8288;
+  --info-soft: #16294d;
+  --info-text: #7fadff;
+
+  --chart-area: #4487fb;
+  --chart-track: var(--night-700);
+
+  --sidebar: var(--night-900);
+  --sidebar-active: var(--night-800);
+  --sidebar-border: var(--night-700);
+
+  --shadow-color: 220 60% 2%;
+}
+
+/* ==========================================================================
+   3. TAILWIND BINDING: exposes the tokens as utilities (bg-card, text-link).
+   ========================================================================== */
+@theme inline {
+  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-table-header: var(--table-header);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-link: var(--link);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-placeholder: var(--placeholder);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+  --color-info-soft: var(--info-soft);
+  --color-info-text: var(--info-text);
+  --color-chart-active: var(--chart-active);
+  --color-chart-pending: var(--chart-pending);
+  --color-chart-cancelled: var(--chart-cancelled);
+  --color-chart-fraud: var(--chart-fraud);
+  --color-chart-area: var(--chart-area);
+  --color-chart-bar: var(--chart-bar);
+  --color-chart-track: var(--chart-track);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: calc(var(--radius) + 1px);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / 0.04);
+  --shadow-card: 0 1px 3px hsl(var(--shadow-color) / 0.04);
+  --shadow-float: 0 8px 28px -6px hsl(var(--shadow-color) / 0.18);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-stretch: 86%;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* sonner sets its own font stack */
+[data-sonner-toaster] {
+  font-family: inherit !important;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cross-fade between themes (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

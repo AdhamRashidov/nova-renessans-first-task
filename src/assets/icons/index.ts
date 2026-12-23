@@ -1,0 +1,15 @@
+export { DashboardIcon } from "./dashboard-icon";
+export { ClientsIcon } from "./clients-icon";
+export { OrdersIcon } from "./orders-icon";
+export { BillingIcon } from "./billing-icon";
+export { ReportsIcon } from "./reports-icon";
+export { UtilitiesIcon } from "./utilities-icon";
+export { AddonsIcon } from "./addons-icon";
+export { SupportIcon } from "./support-icon";
+export { CalendarIcon } from "./calendar-icon";
+export { ExportIcon } from "./export-icon";
+export { DigitalProductIcon } from "./digital-product-icon";
+export { PeopleIcon } from "./people-icon";
+export { PulseIcon } from "./pulse-icon";
+export { LogoutIcon } from "./logout-icon";
+export { Logo } from "./logo";
