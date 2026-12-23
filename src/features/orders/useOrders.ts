@@ -1,14 +1,16 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { toast } from "sonner";
+import { useClientQuery } from "@/hooks/use-client-query";
 import { ORDERS_STORAGE_KEY } from "./orders.repository";
 import { OrdersService } from "./orders.service";
 import type { Order } from "./schema.orders";
 
 export const ORDERS_KEY = ["orders"] as const;
+export const ordersQuery = queryOptions({ queryKey: ORDERS_KEY, queryFn: OrdersService.getOrders });
 
 export function useOrders() {
   const queryClient = useQueryClient();
@@ -22,7 +24,7 @@ export function useOrders() {
     return () => window.removeEventListener("storage", onStorage);
   }, [queryClient]);
 
-  return useQuery({ queryKey: ORDERS_KEY, queryFn: OrdersService.getOrders });
+  return useClientQuery(ordersQuery);
 }
 
 /** Shared behaviour of all order mutations: refresh the cache at once, report the result. */

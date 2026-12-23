@@ -39,6 +39,8 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               <li key={id}>
                 <Link
                   href={path}
+                  // The two real pages are prefetched completely, so opening them needs no server round trip.
+                  prefetch={id === "dashboard" || id === "orders" ? true : undefined}
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
                   className={cn(
